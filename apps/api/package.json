@@ -1,0 +1,41 @@
+{
+  "name": "@reachinbox/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=../../.env src/server.ts",
+    "build": "tsc",
+    "test": "node --test src/security/token-encryption.test.ts src/security/password-hashing.test.ts",
+    "start": "node dist/server.js",
+    "worker": "node dist/worker.js",
+    "worker:dev": "node --watch --env-file-if-exists=../../.env src/worker.ts",
+    "db:migrate": "node --env-file-if-exists=../../.env src/db/migrate.ts",
+    "db:migrate:prod": "node dist/db/migrate.js"
+  },
+  "dependencies": {
+    "@bull-board/api": "^9.14.0",
+    "@bull-board/express": "^9.14.0",
+    "@elastic/elasticsearch": "^9.5.1",
+    "bullmq": "^5.0.0",
+    "connect-pg-simple": "^10.0.0",
+    "cors": "^2.8.6",
+    "express": "^5.1.0",
+    "express-session": "^1.19.0",
+    "google-auth-library": "^11.3.4",
+    "ioredis": "^5.4.2",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.13.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/connect-pg-simple": "^7.0.3",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.0",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^24.0.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.9.0"
+  }
+}

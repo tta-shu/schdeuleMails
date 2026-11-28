@@ -1,0 +1,20 @@
+{
+  "name": "reachinbox-email-scheduler",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace @reachinbox/api",
+    "dev:worker": "npm run worker:dev --workspace @reachinbox/api",
+    "dev:web": "npm run dev --workspace @reachinbox/web",
+    "build": "npm run build --workspaces --if-present",
+    "start": "node --env-file-if-exists=.env scripts/start-all.mjs",
+    "lint": "npm run lint --workspace @reachinbox/web"
+  }
+}
